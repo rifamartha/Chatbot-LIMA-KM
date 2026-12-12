@@ -1,0 +1,1698 @@
+{
+  "name": "LIMA KM",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "77ee867d-872b-4c95-baa9-a92929ddff1a",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "631012f6-7f8a-44b1-a90c-89c5c25c9402",
+      "name": "Webhook",
+      "webhookId": "77ee867d-872b-4c95-baa9-a92929ddff1a"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{$json.query[\"hub.challenge\"]}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "c4094674-ba17-4325-930c-ee7b236b6bcd",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "77ee867d-872b-4c95-baa9-a92929ddff1a",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        848,
+        0
+      ],
+      "id": "6d009311-6a42-4665-86b7-9868bfd203c3",
+      "name": "Webhook1",
+      "webhookId": "d12b6545-2cd5-4f7f-9bff-6d7b53eb6634"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "=1156587057543071",
+        "recipientPhoneNumber": "={{$json.body.entry[0].changes[0].value.messages[0].from}}",
+        "textBody": "={{$json.reply}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        3680,
+        16
+      ],
+      "id": "1abb815d-6db6-4c4a-b36b-9823baa3d4be",
+      "name": "Send message",
+      "webhookId": "dba6d596-c3e0-4a4f-8a5d-7abe38e4a26a",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "qg1AZqtaQBI7GDiI",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5f3064c3-31a3-4831-84e1-47ed63743932",
+              "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].type}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "d2094235-62cf-4018-a832-3d0d53e043c3",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a8b3637b-1eb8-43ff-bee7-726c6b400f20",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(1) Jenis Layanan"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "67f8530a-ed78-47db-87e8-6583a9f8ef47",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "11",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(11) Monitoring dan Evaluasi Kinerja"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c1744878-a808-4138-bf9e-6b013a1a6864",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "12",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(12) Pengesahan SKPP Pindah/Pensiun"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "52305579-4390-45f7-8141-321c653b6964",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "13",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(13) Pengajuan Surat Perintah Membayar (SPM)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d2d617c1-f1a8-4eff-ae72-d1b9e3792112",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "14",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(14) Pengajuan Koreksi SPM"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "643dd9af-1bd0-428c-be1c-1398e65bb510",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "15",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(15) Pengajuan Koreksi Penerimaan Negara"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1d639b63-1936-4531-b048-f9899e50ae47",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "16",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(16) Penyesuaian Pagu"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e73bdc7f-9134-4ad3-9f65-174a430656c7",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "17",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(17) Penyelesaian Retur SP2D"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "245e6e6b-b202-41e0-93be-d56f94ca89d8",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "18",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(18) Pengajuan Pengesahan Hibah dalam Bentuk Uang (SP2HL)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3f1b93db-0610-4fa0-9f64-b984ba2b068a",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "19",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(19) Pengesahan MPHL-BJS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "2bc0f2a0-fb85-4fbe-b26a-e6dcb72d223d",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "110",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(110) Pendaftaran Kontrak"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5ed4a528-a7c5-4192-a7ae-a153b9e74d1f",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(2) Reminder To Do List"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e79c109c-3840-42da-8eb6-f363db87ea15",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "21",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(21) Bulanan"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6cdcb0d3-ed61-45d7-b201-7d50b29c75a3",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "22",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(22) Triwulanan"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dd9291fa-b2b0-4ad8-8301-5ae38cc96ce9",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "23",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(23) Insidental"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a0ab3041-6e3b-4644-bbb2-4c414f90f227",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "24",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(24) Semester"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "08025363-d29c-408b-bfc0-971f6d9cc5ec",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(3) Informasi KPPN Madiun"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ccaa8700-dfe6-4223-a3d4-5f876519522a",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "31",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(31) Penayangan Informasi Kehadiran Pegawai (PIAWAI)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e8290b32-4d93-431f-9718-016faf560811",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "32",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(32) Profil KPPN Madiun"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5dfabfef-517c-461b-baa0-263ad4311615",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "33",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(33) Media Sosial KPPN Madiun"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b6314fc2-6fd4-4a47-b2a9-692ab894c6ed",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(4) Live Chat dan Link Konsultasi Hai CSO KPPN Madiun"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "4a3a6cc2-2e0d-4a68-bf64-b51334df9d2f",
+                    "leftValue": "={{$json.body.entry[0].changes[0].value.messages[0].text.body}}",
+                    "rightValue": "5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "(5) Pengaduan"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1248,
+        -112
+      ],
+      "id": "2a49101f-06b8-4e09-8576-04e90145b594",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"👋 Halo! Selamat datang di *Layanan Informasi Mandiri KPPN Madiun (LIMA KM)*!\\n\\nSilakan pilih layanan yang Anda butuhkan dengan mengetik angka pada menu berikut:\\n1. Jenis Layanan\\n2. Reminder To Do List\\n3. Informasi KPPN Madiun\\n4. Live Chat dan Link Konsultasi Hai CSO KPPN Madiun\\n5. Pengaduan\\n\\nKetik angka pilihan Anda untuk melanjutkan.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2480,
+        1328
+      ],
+      "id": "2715d480-43a8-4f6d-bc58-b2f0996e7559",
+      "name": "Menu Utama"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Jenis Layanan*\\n\\nSilakan pilih jenis layanan yang Anda butuhkan dengan mengetik angka pada menu berikut:\\n\\n11. Monitoring dan Evaluasi Kinerja\\n12. Pengesahan SKPP Pindah/Pensiun\\n13. Pengajuan Surat Perintah Membayar (SPM)\\n14. Pengajuan Koreksi SPM\\n15. Pengajuan Koreksi Penerimaan Negara\\n16. Penyesuaian Pagu\\n17. Penyelesaian Retur SP2D\\n18. Pengajuan Pengesahan Hibah dalam Bentuk Uang (SP2HL)\\n19. Pengesahan MPHL-BJS\\n110. Pendaftaran Kontrak\\n\\nKetik angka layanan yang dipilih untuk mendapatkan informasi lebih lanjut.\\nSilakan ketik *0* untuk kembali ke menu jenis layanan.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2304,
+        -624
+      ],
+      "id": "f1279c16-3980-4038-a886-5d36d28b2cb1",
+      "name": "(1) Jenis Layanan"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Pengesahan Surat Keputusan Penghentian Pembayaran (SKPP) Pindah/Pensiun/Pemberhentian*\\n\\n*Persyaratan:*\\n1. Satuan kerja menginput data pegawai dalam aplikasi e-SKPP secara lengkap dan benar sesuai Surat Keputusan (SK) Pindah/Pensiun/Pemberhentian\\n2. Softcopy asli SK Pindah/Pensiun/Pemberhentian\\n3. Surat permintaan penonaktifan data supplier tipe Pegawai sesuai dengan format Lampiran XI pada PER-58/PB/2013\\n\\n*Wajib diperhatikan dalam pembuatan SKPP:*\\n1. Penulisan komponen data kepegawaian harus lengkap dan benar sesuai data dalam SK Pindah/Pensiun/Pemberhentian, misal nama, NIP, tanggal lahir, dan lainnya.\\n2. Semua hak pegawai tersebut dalam SKPP harus sudah dibayarkan sampai posisi terakhir.\\n3. Pencantuman besaran gaji wajib sama dengan besaran gaji terakhir besaran gaji terakhir untuk SK pindah dan besaran sesuai yang tercantum dalam SK untuk SK pensiun/pemberhentian.\\n\\n*Format permohonan penonaktifan supplier dapat diunduh di link ini:*\\nhttps://docs.google.com/document/d/1kPMtIYDe-im7o7pBjhZEuaHmaDp8ZKC9/edit?usp=drive_link&ouid=103017573193564394462&rtpof=true&sd=true\\n\\nSilakan Ketik *1* untuk kembali ke menu Jenis Layanan.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2192,
+        -416
+      ],
+      "id": "0f4c55fa-c7a5-43ba-98b5-54467c4dd456",
+      "name": "(12) Pengesahan SKPP Pindah/Pensiun"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Syarat Pengajuan Koreksi SPM (PER-16/PB/2014)*\\n\\n1. Surat permintaan koreksi\\n2. Detil permintaan koreksi\\n3. Surat Pertanggungjawaban Mutlak (SPTJM)\\n4. SPM sebelum dan setelah dikoreksi (pdf)\\n5. ADK PMRT\\n\\nSyarat dokumen dan ADK di atas dapat Anda kirimkan melalui aplikasi SAKTI.\\n\\n*Format blanko koreksi dapat diunduh di link:*\\nhttps://docs.google.com/document/d/1LbZiKCiSWS3zhIciyjchBapfKEAjoOws/edit?usp=sharing&ouid=103017573193564394462&rtpof=true&sd=true\\n\\nSilakan Ketik *1* untuk kembali ke menu Jenis Layanan.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2352,
+        -304
+      ],
+      "id": "8ecdc13a-d470-43aa-8625-55dd9373acdf",
+      "name": "(14) Pengajuan Koreksi SPM"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Syarat Pengajuan Koreksi Penerimaan Negara (PER-16/PB/2014)*\\n\\n- Surat Permohonan Perbaikan Transaksi Penerimaan Negara ke KPPN sesuai PER-16/PB/2014 dilampiri dengan:\\n1. Daftar rincian perbaikan transaksi penerimaan negara sesuai format lampiran IV PER-16/PB/2014\\n2. Copy SSP/SSBP/SSPB/SSPCP\\n3. ⁠NTPN/BPN atas setoran poin 2\\n\\n*Format blanko koreksi penerimaan negara dapat diunduh di link:*\\nhttps://docs.google.com/document/d/1JLvZBIbwpaJe8gMwGze-IztwdKDJJR2C/edit?usp=drive_link&ouid=103017573193564394462&rtpof=true&sd=true\\n\\nSilakan Ketik *1* untuk kembali ke menu Jenis Layanan.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2432,
+        -256
+      ],
+      "id": "50f24231-6e84-44b8-b28c-490976c1c8ba",
+      "name": "(15) Pengajuan Koreksi Penerimaan Negara"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Syarat Pengajuan Penyesuaian Pagu (PER-21/PB/2014)*\\n\\n- Surat Pengantar Permohonan Pemulihan Pagu dilampiri dengan:\\n1. Surat Pernyataan Koreksi atas Realisasi Anggaran Belanja Negara dari Satker\\n2. ⁠Bukti Setoran Pengembalian Belanja\\n\\n*Format blanko pengajuan penyesuaian pagu dapat diunduh di link:*\\nhttps://docs.google.com/document/d/1Z8k_GcYPHrzM97jwpGuICdUQdN60vMcC/edit?usp=drive_link&ouid=103017573193564394462&rtpof=true&sd=true\\n\\nSilakan Ketik *1* untuk kembali ke menu Jenis Layanan.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2496,
+        -208
+      ],
+      "id": "69d2be37-8183-4323-bfb1-dbca29b8a422",
+      "name": "(16) Penyesuaian Pagu"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Syarat Pengajuan Penyelesaian Retur SP2D:*\\n\\n1. Surat Ralat/Perbaikan Rekening sesuai format dalam Lampiran B pada PER-9/PB/2018\\n2. Surat Pernyataan Tanggungjawab Mutlak (SPTJM) sesuai format dalam Lampiran C pasa PER-9/PB/2018\\n3. ⁠Data supplier yang benar meliputi:\\n- Copy buku rekening yang menunjukkan nomor dan nama rekening\\n- Screenshot supplier header dan supplier bank/supplier pegawai penerima di aplikasi SAKTI\\n\\n*Format blanko dapat diunduh di link:*\\nhttps://docs.google.com/document/d/17uP8i10OwYKPXzcmxIW4i0fW6BenVJE3/edit?usp=drive_link&ouid=103017573193564394462&rtpof=true&sd=true\\n\\nSilakan Ketik *1* untuk kembali ke menu Jenis Layanan.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2560,
+        -160
+      ],
+      "id": "d5f9d95e-30b9-430e-bfb5-6a215ddfe576",
+      "name": "(17) Penyelesaian Retur SP2D"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Persyaratan Pengajuan Surat Perintah Pengesahan Hibah Langsung (SP2HL) dalam Bentuk Uang*\\n\\nPengajuan SP2HL secara elektronik via Aplikasi SAKTI dengan dilampiri:\\n1. ADK SP2HL (direkam via SAKTI)\\n2. SPTMHL (Surat Pernyataan Telah Menerima Hibah Langsung)\\n3. Copy rekening koran atas rekening hibah\\n4. Copy surat penetapan nomor registrasi Hibah untuk pengajuan SP2HL pertama kali\\n5. Copy surat persetujuan pembukaan rekening untuk pengajuan SP2HL pertama kali\\n\\n*Format blanko SPTMHL dapat diunduh di link:*\\nhttps://docs.google.com/document/d/1vE0TcVcxVQgeyCkV23kuhpbUXfYCmGdg/edit?usp=drive_link&ouid=103017573193564394462&rtpof=true&sd=true\\n\\nSilakan Ketik *1* untuk kembali ke menu Jenis Layanan.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2608,
+        -112
+      ],
+      "id": "b992e1fe-a771-4f53-a3ac-8db7bebbfb46",
+      "name": "(18) Pengajuan Pengesahan Hibah dalam Bentuk Uang (SP2HL)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Persyaratan Pengesahan MPHL-BJS*\\n\\n1. Hardcopy dan ADK MPHL-BJS\\n2. Surat Penetapan Nomor Register Hibah\\n3. BAST\\n4. SPTMHL (Surat Pernyataan Telat Menerima Hibah Langsung)\\n5. SP3HL-BJS (Surat Perintah Pengesahan Pendapatan Hibah Langsung bentuk Barang/Jasa/Surat Berharga)\\n\\n*Format blanko SPTMHL dapat diunduh di link:*\\nhttps://docs.google.com/document/d/1vE0TcVcxVQgeyCkV23kuhpbUXfYCmGdg/edit?usp=drive_link&ouid=103017573193564394462&rtpof=true&sd=true\\n\\n*Format blanko SP3HL BJS dapat diunduh di link:*\\nhttps://docs.google.com/document/d/1P0wI3yfS9LDUiEdZilio-5ZHN4eiYOs3/edit?usp=sharing&ouid=103017573193564394462&rtpof=true&sd=true\\n\\nSilakan Ketik *1* untuk kembali ke menu Jenis Layanan.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2672,
+        -64
+      ],
+      "id": "a7ccb772-5079-4388-9214-7c0cec9d3f99",
+      "name": "(19) Pengesahan MPHL-BJS"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Pendaftaran Kontrak*\\n\\nPendaftaran kontrak wajib disampaikan ke KPPN melalui *aplikasi SAKTI* dalam waktu *5 (lima) hari kerja* sejak tanggal kontrak ditandatangani.\\n\\nPersyaratan Pendaftaran Kontrak:\\n1. ADK kontrak melalui aplikasi SAKTI\\n2. Kartu pengawasan kontrak (KARWAS)\\n3. Resume kontrak\\n\\nBila pendaftaran kontrak terlambat/melebihi *5 hari kerja*, maka harus melampirkan surat pernyataan keterlambatan sesuai format yang berlaku.\\n\\n*Format blanko surat pernyataan keterlambatan dapat diunduh di link:*\\nhttps://docs.google.com/document/d/1flelRix26bwr0TyRwKbBMbVyKMGhwDF1/edit?usp=drive_link&ouid=103017573193564394462&rtpof=true&sd=true\\n\\nSilakan Ketik *1* untuk kembali ke menu Jenis Layanan.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2720,
+        -16
+      ],
+      "id": "cde16d84-97b3-45d2-8d08-f27b0d74c82d",
+      "name": "(110) Pendaftaran Kontrak"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Persyaratan Dokumen Surat Perintah Membayar (SPM)*\\n\\nBerikut merupakan informasi mengenai persyaratan dokumen untuk pengajuan Surat Perintah Membayar (SPM).\\n\\n*Silakan akses melalui link berikut:*\\nhttps://drive.google.com/file/d/1no844qRr-JDyH2Au7FgCq7IDsWHw4s2i/view?usp=drive_link\\n\\nSilakan Ketik *1* untuk kembali ke menu Jenis Layanan.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2272,
+        -368
+      ],
+      "id": "4b5bd222-12dc-4f0c-a01d-3bea5888e932",
+      "name": "(13) Pengajuan Surat Perintah Membayar (SPM)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Reminder To Do list*\\n\\nSilakan pilih reminder sesuai periode yang Anda butuhkan dengan mengetik angka pada menu berikut:\\n\\n21. Bulanan\\n22. Triwulanan\\n23. Insidental\\n24. Semester\\n\\nKetik angka layanan yang dipilih untuk mendapatkan informasi lebih lanjut.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2304,
+        96
+      ],
+      "id": "0f20bcce-dfb6-4165-ab6b-51cf0f96f05c",
+      "name": "(2) Reminder To Do List"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Bulanan*\\n\\n1. Pengisian Capaian Output dalam 7 hari kerja awal bulan berikutnya.\\n2. Penyampaian Laporan Pertanggungjawaban Bendahara (LPJ) Pengeluaran dan Penerimaan tanggal 1 s.d. 10 awal bulan berikutnya.\\n3. Penyelesaian rekonsiliasi tanggal 1 s.d. 15 awal bulan berikutnya.\\n4. Penyampaian rekon dan SPM Gaji Induk tanggal 1 s.d. 15 bulan sebelum pembayaran gaji induk.\\n5. Revolving UP dan TU wajib dilakukan dalam 1 bulan sejak terbit SP2D UP/TUP.\\n6. Penyampaian SPM PPP (PDAM dan Listrik) tanggal 8 s.d. 13 setiap bulan.\\n7. Penyampaian SPM Honor PPNPN tanggal 21 s.d. 26 setiap bulan.\\n\\nSilakan ketik *2* untuk kembali ke menu Reminder To Do List.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2080,
+        240
+      ],
+      "id": "13689131-81f1-42b8-be9c-f1b03a73329b",
+      "name": "(21) Bulanan"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Triwulanan*\\n\\n1. Updated revisi Rencana Penarikan Dana bulanan halaman III DIPA pada 10 hari kerja awal  triwulan berikutnya.\\n\\nSilakan ketik *2* untuk kembali ke menu Reminder To Do List.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2160,
+        288
+      ],
+      "id": "c36bf1e5-6ea3-43c0-acd3-4a5a46837f8d",
+      "name": "(22) Triwulanan"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Insidental*\\n\\n1. Pendaftaran kontrak/add dilakukan dalam 5 hari kerja setelah tanggal kontrak ditandatangi.\\n2. Penyampaian SPM dalam 2 hari setelah tanggal SPM ditandatangani.\\n3. Penolakan SPM bila berganti nomor SPM baru, agar segera dibatalkan SPMnya sebelum jatuh tempo RPD berakhir.\\n4. Retur SP2D segera diselesaikan setelah mendapat surat pemberitahuan retur dari KPPN.\\n\\nSilakan ketik *2* untuk kembali ke menu Reminder To Do List.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2224,
+        336
+      ],
+      "id": "fe88590a-9896-4950-ad1e-781fac4d32ba",
+      "name": "(23) Insidental"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Live Chat dan Link Konsultasi Hai CSO KPPN Madiun*\\n\\nButuh bantuan atau ingin berkonsultasi terkait layanan KPPN Madiun? Silakan akses layanan Hai CSO KPPN Madiun melalui link atau nomor berikut:\\n\\n🌐 https://myintress.kemenkeu.go.id/layout\\n☎️ 085940949055 (Nomor HAI CSO)\\n\\nSampaikan pertanyaan atau konsultasi Anda melalui halaman atau nomor tersebut, dan petugas akan membantu sesuai kebutuhan layanan.\\n\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2256,
+        928
+      ],
+      "id": "b93adc78-0c55-42f3-9f87-88b0c8e22bf8",
+      "name": "(4) Live Chat dan Link Konsultasi Hai CSO KPPN Madiun"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Informasi KPPN Madiun*\\n\\nSilakan pilih jenis layanan yang Anda butuhkan dengan mengetik angka pada menu berikut:\\n\\n31. Penayangan Informasi Kehadiran Pegarai (PIAWAI)\\n32. Profil KPPN Madiun\\n33. Media Sosial KPPN Madiun\\n\\nKetik angka layanan yang dipilih untuk mendapatkan informasi lebih lanjut.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2512,
+        496
+      ],
+      "id": "f41a5e7f-9b1d-4e05-8650-a7e0129d13c0",
+      "name": "(3) Informasi KPPN Madiun"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Penayangan Informasi Kehadiran Pegawai (PIAWAI)*\\n\\nPIAWAI menayangkan informasi kehadiran pegawai setiap harinya sebagai bagian dari program peningkatan kualitas layanan dan keterbukaan informasi publik.\\n\\n*Informasi kehadiran pegawai dapat diakses melalui tautan berikut:*\\nhttps://djpb.kemenkeu.go.id/kppn/madiun/images%20%20%20%20%20/piawai/PIAWAI.pdf\\n\\nSilakan ketik *3* untuk kembali ke menu Informasi KPPN Madiun.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2320,
+        608
+      ],
+      "id": "556784ba-40b2-45a5-a073-d2c1b4f28d81",
+      "name": "(31) Penayangan Informasi Kehadiran Pegawai (PIAWAI)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Profil KPPN Madiun*\\n\\nSaksikan video profil KPPN Madiun melalui tautan berikut:\\n\\nhttps://youtu.be/g-dUfK_nIDE?si=w60nRDD31k4IrHfY\\n\\nSilakan ketik *3* untuk kembali ke menu Informasi KPPN Madiun.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2400,
+        672
+      ],
+      "id": "6fad2c85-642b-474b-8a1e-8012a50cc7dd",
+      "name": "(32) Profil KPPN Madiun"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Profil KPPN Madiun*\\n\\nIkuti media sosial KPPN Madiun untuk mendapatkan informasi terkini mengenai layanan, kegiatan, publikasi, serta berbagai informasi lainnya.\\n\\n🔗 Instagram: https://www.instagram.com/kppn_madiun\\n🔗 Facebook: https://www.facebook.com/kppn.madiun.7\\n🔗 YouTube: https://youtube.com/@kppn_madiun?si=FbZ0EvieZdmGLMj5\\n🔗 Website: https://djpb.kemenkeu.go.id/kppn/madiun/id/\\n\\nSilakan ketik *3* untuk kembali ke menu Informasi KPPN Madiun.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2480,
+        720
+      ],
+      "id": "2d5bf99d-5b1c-447f-b129-40243ac6b9f8",
+      "name": "(33) Media Sosial KPPN Madiun"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Layanan Pengaduan*\\n\\nSilakan menyampaikan pengaduan atau keluhan terkait layanan yang diterima.\\n\\n☎️ 08113650464 (Nomor Pengaduan)\\n📩 kppnmadiun@kemenkeu.go.id \\n🌐 wise.kemenkeu.go.id\\n\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2320,
+        1152
+      ],
+      "id": "92a829bf-1bf3-4168-a169-758c3a846c97",
+      "name": "(5) Pengaduan"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Menunggu data dari unit*\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2112,
+        -464
+      ],
+      "id": "a4e81e5f-ec67-4320-9d99-ae48f915db1f",
+      "name": "(11) Monitoring dan Evaluasi Kinerja"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede8527f-bb39-488a-b8d2-24fc788eaf3a",
+              "name": "reply",
+              "value": "={{\"*Semester*\\n\\nPenyampaian soft copy *Laporan Keuangan (LK) semester I*, melalui link:\\nkppnmadiun@kemenkeu.go.id\\n\\nSilakan ketik *2* untuk kembali ke menu Reminder To Do List.\\nSilakan ketik *0* untuk kembali ke menu utama.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2288,
+        384
+      ],
+      "id": "eb15f7b0-2f5f-4e22-a427-9a9944716ae3",
+      "name": "(24) Semester"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "(1) Jenis Layanan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(11) Monitoring dan Evaluasi Kinerja",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(12) Pengesahan SKPP Pindah/Pensiun",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(13) Pengajuan Surat Perintah Membayar (SPM)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(14) Pengajuan Koreksi SPM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(15) Pengajuan Koreksi Penerimaan Negara",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(16) Penyesuaian Pagu",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(17) Penyelesaian Retur SP2D",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(18) Pengajuan Pengesahan Hibah dalam Bentuk Uang (SP2HL)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(19) Pengesahan MPHL-BJS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(110) Pendaftaran Kontrak",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(2) Reminder To Do List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(21) Bulanan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(22) Triwulanan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(23) Insidental",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(24) Semester",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(3) Informasi KPPN Madiun",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(31) Penayangan Informasi Kehadiran Pegawai (PIAWAI)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(32) Profil KPPN Madiun",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(33) Media Sosial KPPN Madiun",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(4) Live Chat dan Link Konsultasi Hai CSO KPPN Madiun",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "(5) Pengaduan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Menu Utama",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Menu Utama": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(1) Jenis Layanan": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(12) Pengesahan SKPP Pindah/Pensiun": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(14) Pengajuan Koreksi SPM": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(15) Pengajuan Koreksi Penerimaan Negara": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(16) Penyesuaian Pagu": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(17) Penyelesaian Retur SP2D": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(18) Pengajuan Pengesahan Hibah dalam Bentuk Uang (SP2HL)": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(19) Pengesahan MPHL-BJS": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(110) Pendaftaran Kontrak": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(2) Reminder To Do List": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(21) Bulanan": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(22) Triwulanan": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(23) Insidental": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(4) Live Chat dan Link Konsultasi Hai CSO KPPN Madiun": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(3) Informasi KPPN Madiun": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(31) Penayangan Informasi Kehadiran Pegawai (PIAWAI)": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(32) Profil KPPN Madiun": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(33) Media Sosial KPPN Madiun": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(5) Pengaduan": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(13) Pengajuan Surat Perintah Membayar (SPM)": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(11) Monitoring dan Evaluasi Kinerja": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(24) Semester": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "e13eda17-3251-4f0d-b8e1-cb2aa38c2cf3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bd283bdc9e467863f48e0efa9a30957345d9b514f0948d0cb327cdc83d89e48f"
+  },
+  "nodeGroups": [],
+  "id": "s2FkCoKfCAnbWV7T",
+  "tags": []
+}
