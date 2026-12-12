@@ -33,7 +33,7 @@ Workflow terdiri dari 29 node: 2 Webhook (verifikasi GET dan penerimaan pesan PO
 .
 ├── README.md
 └── workflow/
-    └── LIMA_KM.json     # workflow n8n hasil ekspor
+    └── LIMA_KM.json    
 ```
 
 ## Cara Menjalankan
